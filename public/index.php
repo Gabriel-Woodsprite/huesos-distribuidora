@@ -652,10 +652,10 @@ unset($_SESSION['form_old'], $_SESSION['form_errors']);
 								</div>
 
 								<div class="campo">
-									<label for="tipo-cliente">
+									<label for="tipo-establecimiento">
 										Tipo de Establecimiento <span class="requerido" aria-hidden="true">*</span>
 									</label>
-									<select id="tipo-cliente" name="tipo_cliente" required aria-required="true">
+									<select id="tipo-establecimiento" name="tipo_establecimiento" required aria-required="true">
 										<option value="" disabled selected>Selecciona una opción</option>
 										<option value="veterinaria">Veterinaria</option>
 										<option value="hospital">Hospital Veterinario</option>
@@ -665,9 +665,30 @@ unset($_SESSION['form_old'], $_SESSION['form_errors']);
 										<option value="productor">Ganadero / Productor Pecuario</option>
 										<option value="otro">Otro</option>
 									</select>
+									<small class="error" id="err-tipo-establecimiento" role="alert"></small>
+								</div>
+								<div class="campo">
+									<label for="tipo-cliente">
+										Tipo de Cliente <span class="requerido" aria-hidden="true">*</span>
+									</label>
+									<select name="tipo-cliente" id="tipo-cliente">
+										<option value="" disabled selected>Selecciona una opción</option>
+										<option value="veterinario">Veterinario</option>
+										<option value="medico">Médico</option>
+										<option value="otro">Otro</option>
+									</select>
 									<small class="error" id="err-tipo-cliente" role="alert"></small>
 								</div>
-
+								<template id="tpl-cedula">
+									<div class="campo">
+										<label for="cedula">
+											Cedula Profesional <span class="requerido" aria-hidden="true">*</span>
+										</label>
+										<input type="text" id="cedula" name="cedula" placeholder="10 digitos" required autocomplete="off" aria-describedby="err-cedula" inputmode="numeric" pattern="" maxlength="10">
+										<small class="error" id="err-cedula" role="alert"></small>
+									</div>
+								</template>
+								<div class="campo-ced"></div>
 								<div class="campo-grupo">
 									<div class="campo">
 										<label for="email">

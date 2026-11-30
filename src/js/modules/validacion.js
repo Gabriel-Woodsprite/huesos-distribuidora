@@ -16,6 +16,7 @@ export function validacion() {
 			label: "aviso de privacidad",
 		},
 	};
+	const PROFESIONALES = new Set(["veterinario", "medico"]);
 
 	const setError = (field, msg = "") => {
 		const el = form.querySelector(`[name="${field}"]`); // Busqueda por atributo name dentro del form
@@ -37,7 +38,7 @@ export function validacion() {
 	const validateField = name => {
 		const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 		const r = rules[name];
-		if (!r) return true; // Si el campo no existe, website honeypot devuelve true sin validar ???????????????????
+		if (!r) return true; // Si el campo no existe, website honeypot devuelve true sin validar
 
 		const el = form.querySelector(`[name="${name}"]`);
 		if (!el) return true; // Si no existe, sale devolviendo true y no falla
@@ -83,6 +84,15 @@ export function validacion() {
 		el.addEventListener("input", () => {
 			// Validación en vivo (Cuando ya existe el error)
 			if (el.getAttribute("aria-invalid") === "true") validateField(el.name);
+		});
+		el.addEventListener("change", e => {
+			if (e.target.id === "tipo-cliente") {
+				if (PROFESIONALES.has(e.target.value)) {
+					renderizarCampo();
+				} else {
+					ocultarCampo();
+				}
+			}
 		});
 	});
 
@@ -145,4 +155,22 @@ export function validacion() {
 			btn.value = original;
 		}
 	});
+}
+
+function renderizarCampo() {
+	let tplCedula = document.getElementById("tpl-cedula");
+	let contenedor = document.querySelector(".campo-ced");
+
+	if (contenedor.querySelector(".campo")) return;
+
+	const fragment = tplCedula.content.cloneNode(true);
+	contenedor.appendChild(fragment);
+	contenedor.querySelector(".campo input").focus();
+}
+
+function ocultarCampo() {
+	let contenedor = document.querySelector(".campo-ced");
+
+	const campo = contenedor.querySelector("#cedula")?.closest(".campo");
+	campo?.remove();
 }
